@@ -2,7 +2,7 @@
 
 [![docker](https://github.com/RyanRuiLiu/casdoor/actions/workflows/docker.yml/badge.svg)](https://github.com/RyanRuiLiu/casdoor/actions/workflows/docker.yml)
 
-`ryanliu.cn` 的账号中心（Casdoor），独立 Compose 项目，对外域名 `accounts.ryanliu.cn`。
+`ryanliu.cn` 的账号中心（Casdoor），独立 Compose 项目，对外域名 `auth.ryanliu.cn`。
 
 ## 仓库结构
 
@@ -24,7 +24,7 @@
 | `driverName` / `dataSourceName` / `dbName` | SQLite，库文件落盘在容器 `/data/casdoor.db`（宿主 `./data`） |
 | `httpport` | 容器内监听端口 `8000`，Caddy 反代与健康检查都指向 `casdoor:8000` |
 | `runmode` | `prod` |
-| `origin` | 对外基址 `https://accounts.ryanliu.cn` |
+| `origin` | 对外基址 `https://auth.ryanliu.cn` |
 | `defaultApplication` | 无应用参数的登录入口使用 `app-ryanliu`（组织 `ryanliu` 用户）；管理后台从 `/login/built-in` 登录 |
 | `forceLanguage` / `defaultLanguage` | 界面语言固定为中文 `zh` |
 | `initAdminPassword` | 仅首次建库时设置内置管理员 `built-in/admin` 的初始密码；登录后立即修改 |
@@ -57,7 +57,7 @@ IMAGE=casdoor TAG=local docker compose up -d --build
 | --- | --- |
 | 应用目录 | `/opt/casdoor` |
 | 数据目录 | `/opt/casdoor/data`（`33:33`，`0750`） |
-| 反向代理 | Caddy 站点 `accounts.ryanliu.cn` → `casdoor:8000` |
+| 反向代理 | Caddy 站点 `auth.ryanliu.cn` → `casdoor:8000` |
 | 备份登记 | `casdoor` / `database`（sqlite，`/opt/casdoor/data/casdoor.db`） |
 | 部署钩子 | `deploy-casdoor` |
 
