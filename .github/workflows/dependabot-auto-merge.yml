@@ -1,0 +1,13 @@
+name: dependabot-auto-merge
+
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  automerge:
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: RyanRuiLiu/.github/.github/workflows/dependabot-auto-merge.yml@228944adf8672fe58f5824c01b6f9656b60b6a33
