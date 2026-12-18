@@ -8,7 +8,8 @@
 
 | 路径 | 用途 |
 | --- | --- |
-| `Dockerfile` | 基镜像按 digest 钉版（tag 供人读） |
+| `Dockerfile` | 派生镜像：基镜像按 digest 钉版，构建期执行 `scripts/patch-index.py` 替换 `index.html` 中的官方品牌字段 |
+| `scripts/patch-index.py` | 构建期品牌补丁：替换官方 `index.html` 的标题、图标、描述、manifest 与加载提示文案 |
 | `compose.yaml` | 平台标准编排：非 root、只读根文件系统、`cap_drop: ALL`、仅接入 `web` 网络、不发布端口 |
 | `.env.example` | 运行时配置模板（复制为 `.env`） |
 | `.github/workflows/docker.yml` | 复用共享构建工作流；`main` 上构建成功后调 `deploy-casdoor` 钩子 |
@@ -63,5 +64,5 @@ IMAGE=casdoor TAG=local docker compose up -d --build
 ## 升级
 
 1. 确认 Casdoor 新版本 release 与官方 Docker 仓库 `casbin/casdoor` 的镜像 digest。
-2. 修改 `Dockerfile` 的 `FROM` 行（tag 与 digest 一起换），开 PR 走正常评审。
+2. 修改 `Dockerfile` 的 `FROM` 行（tag 与 digest 一起换），开 PR 走正常评审；若上游 `index.html` 结构变化导致品牌补丁校验失败，同步调整 `scripts/patch-index.py`。
 3. 合并后自动构建、部署。
