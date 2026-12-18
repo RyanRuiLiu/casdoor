@@ -25,6 +25,7 @@
 | `runmode` | `prod` |
 | `origin` | 对外基址 `https://accounts.ryanliu.cn` |
 | `defaultApplication` | 无应用参数的登录入口使用 `app-ryanliu`（组织 `ryanliu` 用户）；管理后台从 `/login/built-in` 登录 |
+| `forceLanguage` / `defaultLanguage` | 界面语言固定为中文 `zh` |
 | `initAdminPassword` | 仅首次建库时设置内置管理员 `built-in/admin` 的初始密码；登录后立即修改 |
 | `logConfig` | `{"adapter":"console"}`，日志走容器 stdout |
 
