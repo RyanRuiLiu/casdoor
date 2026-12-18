@@ -24,6 +24,7 @@
 | `httpport` | 容器内监听端口 `8000`，Caddy 反代与健康检查都指向 `casdoor:8000` |
 | `runmode` | `prod` |
 | `origin` | 对外基址 `https://accounts.ryanliu.cn` |
+| `defaultApplication` | 无应用参数的登录入口使用 `app-ryanliu`（组织 `ryanliu` 用户）；管理后台从 `/login/built-in` 登录 |
 | `initAdminPassword` | 仅首次建库时设置内置管理员 `built-in/admin` 的初始密码；登录后立即修改 |
 | `logConfig` | `{"adapter":"console"}`，日志走容器 stdout |
 
