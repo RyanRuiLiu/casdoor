@@ -34,6 +34,10 @@
 
 健康检查端点：`GET /api/health`。
 
+## 业务授权边界
+
+Casdoor 仅承担身份认证与 OIDC/OAuth 令牌签发。业务项目的成员、角色、权限与设备范围不由本实例判定；`ntu-shower` 按 ADR-0031 将项目授权事实保存在项目 SQLite，由 OPA 作出授权决定。Casdoor 中的 OAuth Scopes 白名单保持 `openid`、`profile`，不授予业务动作 scope；历史上的项目 Role、Permission 与业务 Group 不再被应用读取，清理按对应项目迁移记录执行。
+
 ### Docker 运行
 
 ```bash
